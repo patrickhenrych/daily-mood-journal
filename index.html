@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Mood Journal</title>
+<style>
+body{font-family:Arial;background:#fdf2f8;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,textarea,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+textarea{height:100px}
+button{background:#be185d;color:white;border:0;cursor:pointer}
+li{background:#fce7f3;padding:12px;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Daily Mood Journal</h1>
+<label>Date</label>
+<input id="date" type="date">
+<label>How are you feeling?</label>
+<select id="mood">
+<option>Happy</option>
+<option>Calm</option>
+<option>Excited</option>
+<option>Neutral</option>
+<option>Sad</option>
+<option>Stressed</option>
+</select>
+<textarea id="note" placeholder="Write about your day..."></textarea>
+<button id="save">Save Journal Entry</button>
+<h3>Previous Entries</h3>
+<ul id="entries"></ul>
+</main>
+<script>
+const date=document.getElementById("date");
+const mood=document.getElementById("mood");
+const note=document.getElementById("note");
+const entries=document.getElementById("entries");
+let journal=JSON.parse(localStorage.getItem("moodJournal")||"[]");
+
+date.value=new Date().toLocaleDateString("en-CA");
+
+function render(){
+entries.innerHTML="";
+journal.forEach((entry,index)=>{
+const li=document.createElement("li");
+const heading=document.createElement("strong");
+heading.textContent=entry.date+" — "+entry.mood;
+const paragraph=document.createElement("p");
+paragraph.textContent=entry.note;
+const del=document.createElement("button");
+del.textContent="Delete";
+del.onclick=()=>{
+journal.splice(index,1);
+saveData();
+};
+li.append(heading,paragraph,del);
+entries.append(li);
+});
+}
+function saveData(){
+localStorage.setItem("moodJournal",JSON.stringify(journal));
+render();
+}
+document.getElementById("save").onclick=()=>{
+if(!date.value){
+alert("Select a date.");
+return;
+}
+journal.push({
+date:date.value,
+mood:mood.value,
+note:note.value.trim()
+});
+note.value="";
+saveData();
+};
+render();
+</script>
+</main>
+</body>
+</html>
