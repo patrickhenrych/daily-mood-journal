@@ -1,1 +1,12 @@
-# daily-mood-journal
+# Daily Mood Journal
+
+A simple application for recording daily moods.
+
+## Features
+- Record daily mood
+- Add personal notes
+- View previous entries
+- Organize mood records
+
+## Purpose
+To help users maintain a daily mood journal.
