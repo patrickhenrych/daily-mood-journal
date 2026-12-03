@@ -10,3 +10,5 @@ A simple application for recording daily moods.
 
 ## Purpose
 To help users maintain a daily mood journal.
+## Usage
+Record your daily mood and add notes about your experiences.
